@@ -1,5 +1,4 @@
 export/
-results/
 submission/
 *.zip
 __pycache__/
