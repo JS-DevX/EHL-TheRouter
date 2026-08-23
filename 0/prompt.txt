@@ -1,0 +1,1 @@
+Create ENTIRE_CHECKPOINT.md using apply_patch. It should briefly state that this commit packages the final router submission, that evaluation outputs and presentation are included, and that the private challenge export, per-trajectory routes, API cache, credentials, and temporary build files are intentionally excluded. Do not modify any other file.
