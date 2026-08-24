@@ -20,7 +20,11 @@ def call(model, input_items):
 
 class CostModelTests(unittest.TestCase):
     def test_load_pricing_uses_defaults_without_override(self):
-        self.assertIs(cost_model.load_pricing(), cost_model.DEFAULT_PRICING)
+        with tempfile.TemporaryDirectory() as tmp:
+            module_path = Path(tmp) / "cost_model.py"
+            module_path.touch()
+            with mock.patch.object(cost_model, "__file__", str(module_path)):
+                self.assertIs(cost_model.load_pricing(), cost_model.DEFAULT_PRICING)
 
     def test_load_pricing_reads_sibling_override(self):
         override = {"custom": [1.0, 0.1, 2.0], "_default": [3.0, 0.3, 4.0]}
