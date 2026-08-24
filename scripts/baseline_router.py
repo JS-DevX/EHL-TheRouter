@@ -6,10 +6,9 @@ everything else stays on the logged model. Deliberately simple — an honest flo
 
 Usage: python scripts/baseline_router.py export/   -> writes results/routes.jsonl
 """
-import json, sys
-from pathlib import Path
 from load_trajectories import iter_requests, group_trajectories, est_tokens
 from cost_model import trajectory_cost, logged_route, load_pricing
+from script_utils import path_arg, write_jsonl
 
 # Cheaper sibling per family, from the official price sheet in cost_model.py:
 # within claude, sonnet-5 is the cheapest tier (fable-5 is the premium one);
@@ -31,22 +30,21 @@ def route_trajectory(calls):
     return [c["model"] for c in calls]
 
 def main():
-    export = sys.argv[1] if len(sys.argv) > 1 else "export"
+    export = path_arg("export")
     pricing = load_pricing()
     groups = group_trajectories(r for _, _, r in iter_requests(export))
-    Path("results").mkdir(exist_ok=True)
-    out = open("results/routes.jsonl", "w", encoding="utf-8")
+    records = []
     tot_logged = tot_routed = 0.0
     for key, calls in groups.items():
         logged = logged_route(calls); routed = route_trajectory(calls)
         c_logged, _ = trajectory_cost(calls, logged, pricing)
         c_routed, _ = trajectory_cost(calls, routed, pricing)
         tot_logged += c_logged; tot_routed += c_routed
-        out.write(json.dumps({"trajectory": key, "n_calls": len(calls), "logged_model": logged[0],
-                              "route": routed, "cost_logged_usd": round(c_logged, 6),
-                              "cost_routed_usd": round(c_routed, 6),
-                              "switches": sum(1 for i in range(1, len(routed)) if routed[i] != routed[i-1])}) + "\n")
-    out.close()
+        records.append({"trajectory": key, "n_calls": len(calls), "logged_model": logged[0],
+                        "route": routed, "cost_logged_usd": round(c_logged, 6),
+                        "cost_routed_usd": round(c_routed, 6),
+                        "switches": sum(1 for i in range(1, len(routed)) if routed[i] != routed[i-1])})
+    write_jsonl("results/routes.jsonl", records)
     print(f"logged cost (est. input tokens, official prices):  ${tot_logged:,.4f}")
     print(f"routed cost:  ${tot_routed:,.4f}  ({(tot_routed/tot_logged-1):+.1%}, cache-aware)")
     print("NOTE: no outputs/usage in the export — token counts are estimates, output cost excluded,")

@@ -8,6 +8,7 @@ do not draw conclusions from it.
 """
 import json, random, argparse
 from pathlib import Path
+from script_utils import write_jsonl
 
 MODELS = ["claude-opus-5", "claude-sonnet-5", "claude-fable-5", "claude-opus-4-8",
           "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"]
@@ -50,14 +51,13 @@ def main():
     ap.add_argument("--out", default="export"); ap.add_argument("--n-tasks", type=int, default=25)
     ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args(); rng = random.Random(a.seed)
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out)
     lines, per_model = [], {}
     for t in range(1, a.n_tasks + 1):
         model = rng.choice(MODELS); per_model[model] = per_model.get(model, 0) + 1
         lines += make_task_requests(rng, t, model)
     rng.shuffle(lines)  # real chunks give no ordering guarantee — do not rely on line order
-    with open(out / "trajectories_v1_00.jsonl", "w", encoding="utf-8") as f:
-        for r in lines: f.write(json.dumps(r) + "\n")
+    write_jsonl(out / "trajectories_v1_00.jsonl", lines)
     print(f"Wrote synthetic sample: {a.n_tasks} tasks, {len(lines)} requests -> {out}/trajectories_v1_00.jsonl")
     print("per-model task counts:", per_model)
 

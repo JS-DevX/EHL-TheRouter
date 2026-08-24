@@ -14,6 +14,7 @@ Importable: iter_requests, group_trajectories, est_tokens, first_user_text.
 import json, sys, hashlib
 from pathlib import Path
 from collections import Counter, defaultdict
+from script_utils import iter_jsonl, path_arg
 
 def iter_requests(export_dir):
     """Yield (chunk_name, line_no, request) for every line of every chunk."""
@@ -21,10 +22,8 @@ def iter_requests(export_dir):
     if not chunks:
         sys.exit(f"no *.jsonl chunks found in {export_dir}")
     for p in chunks:
-        with open(p, encoding="utf-8") as f:
-            for i, line in enumerate(f):
-                if line.strip():
-                    yield p.name, i, json.loads(line)
+        for line_no, request in iter_jsonl(p):
+            yield p.name, line_no, request
 
 def first_user_text(req):
     """Text of the first user message — stable across all requests of a task."""
@@ -56,7 +55,7 @@ def est_tokens(obj):
     return len(json.dumps(obj)) // 4 if not isinstance(obj, str) else len(obj) // 4
 
 def main():
-    export = sys.argv[1] if len(sys.argv) > 1 else "export"
+    export = path_arg("export")
     reqs = [r for _, _, r in iter_requests(export)]
     models = Counter(r["model"] for r in reqs)
     print(f"requests={len(reqs)}  per-model request counts: {dict(models)}")

@@ -8,17 +8,17 @@ that replacement is the actual challenge.
 Usage: python scripts/plot_frontier.py results/routes.jsonl
 Writes results/frontier.csv (+ frontier.png if matplotlib is installed).
 """
-import json, sys, csv
+import csv
 from pathlib import Path
+from script_utils import path_arg, read_jsonl
 
 def quality(rec):  # PLACEHOLDER — replace with your outcome signal
     kept = sum(1 for i, m in enumerate(rec["route"]) if m == rec["logged_model"])
     return kept / len(rec["route"])
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "results/routes.jsonl"
-    with open(src, encoding="utf-8") as f:
-        recs = [json.loads(l) for l in f]
+    src = path_arg("results/routes.jsonl")
+    recs = list(read_jsonl(src))
     total_calls = sum(r["n_calls"] for r in recs)
     # Sweep how much of the router's proposal to adopt: adopt for the cheapest X% of
     # trajectories first (they are the safest bets), keep the rest on the logged model.
