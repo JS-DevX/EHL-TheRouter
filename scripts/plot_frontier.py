@@ -17,8 +17,18 @@ def quality(rec):  # PLACEHOLDER — replace with your outcome signal
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "results/routes.jsonl"
+    if not Path(src).exists():
+        sys.exit(f"{src} not found — run scripts/baseline_router.py first")
+    recs = []
     with open(src, encoding="utf-8") as f:
-        recs = [json.loads(l) for l in f]
+        for i, l in enumerate(f):
+            if not l.strip(): continue
+            try:
+                recs.append(json.loads(l))
+            except json.JSONDecodeError as e:
+                sys.exit(f"malformed JSON in {src} line {i + 1}: {e}")
+    if not recs:
+        sys.exit(f"{src} is empty — run scripts/baseline_router.py first")
     total_calls = sum(r["n_calls"] for r in recs)
     # Sweep how much of the router's proposal to adopt: adopt for the cheapest X% of
     # trajectories first (they are the safest bets), keep the rest on the logged model.

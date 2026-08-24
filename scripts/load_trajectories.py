@@ -17,14 +17,20 @@ from collections import Counter, defaultdict
 
 def iter_requests(export_dir):
     """Yield (chunk_name, line_no, request) for every line of every chunk."""
-    chunks = sorted(Path(export_dir).glob("*.jsonl"))
+    export = Path(export_dir)
+    if not export.is_dir():
+        sys.exit(f"export directory not found: {export_dir}")
+    chunks = sorted(export.glob("*.jsonl"))
     if not chunks:
         sys.exit(f"no *.jsonl chunks found in {export_dir}")
     for p in chunks:
         with open(p, encoding="utf-8") as f:
             for i, line in enumerate(f):
                 if line.strip():
-                    yield p.name, i, json.loads(line)
+                    try:
+                        yield p.name, i, json.loads(line)
+                    except json.JSONDecodeError as e:
+                        sys.exit(f"malformed JSON in {p} line {i + 1}: {e}")
 
 def first_user_text(req):
     """Text of the first user message — stable across all requests of a task."""
@@ -58,6 +64,8 @@ def est_tokens(obj):
 def main():
     export = sys.argv[1] if len(sys.argv) > 1 else "export"
     reqs = [r for _, _, r in iter_requests(export)]
+    if not reqs:
+        sys.exit(f"chunks in {export} contain no requests (all lines blank)")
     models = Counter(r["model"] for r in reqs)
     print(f"requests={len(reqs)}  per-model request counts: {dict(models)}")
     groups = group_trajectories(reqs)

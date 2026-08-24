@@ -17,7 +17,7 @@ cache-READ rate; the cache-write premium and long-context/fast tiers are not
 modeled (input-side estimates only). Unknown ids fall back to their family
 rate by longest prefix; scripts/pricing.json overrides everything.
 """
-import json
+import json, sys
 from pathlib import Path
 from load_trajectories import est_tokens
 
@@ -40,12 +40,30 @@ DEFAULT_PRICING = {  # per 1M tokens: [uncached_input, cached_input(read), outpu
 
 def load_pricing():
     p = Path(__file__).parent / "pricing.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else DEFAULT_PRICING
+    if not p.exists(): return DEFAULT_PRICING
+    try:
+        pricing = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        sys.exit(f"malformed pricing override {p}: {e}")
+    bad = [m for m, v in pricing.items() if not (isinstance(v, list) and len(v) == 3
+           and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v))]
+    if bad:
+        sys.exit(f"pricing override {p}: entries must be [uncached_input, cached_input, output] "
+                 f"numbers per 1M tokens — invalid: {bad}")
+    if "_default" not in pricing:
+        sys.exit(f"pricing override {p}: missing required '_default' entry")
+    return pricing
+
+_warned_models = set()
 
 def price_of(model, pricing):
     if model in pricing: return pricing[model]
     for prefix in sorted(pricing, key=len, reverse=True):  # longest family prefix wins
         if prefix != "_default" and model.startswith(prefix): return pricing[prefix]
+    if model not in _warned_models:
+        _warned_models.add(model)
+        print(f"warning: no pricing for {model!r} (no exact or family-prefix match) — "
+              f"using '_default' rate", file=sys.stderr)
     return pricing["_default"]
 
 def shared_prefix_tokens(prev_req, req):
