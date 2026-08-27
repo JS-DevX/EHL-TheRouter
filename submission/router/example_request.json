@@ -1,0 +1,25 @@
+{
+  "model": "ignored-behavior-label",
+  "input": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Compare two CSV files, explain the differences, and create a short chart."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "shell_command",
+      "description": "Run a local shell command"
+    },
+    {
+      "name": "apply_patch",
+      "description": "Edit a local file"
+    }
+  ]
+}

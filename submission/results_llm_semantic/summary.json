@@ -1,0 +1,16 @@
+{
+  "method": "fold-specific LLM semantic schema + learned weighted kNN distance",
+  "outer_folds": 5,
+  "rows_scored_out_of_fold": 837,
+  "quality": "AIPW operational proxy, not semantic correctness",
+  "test_leakage_control": "Each schema, metric, guard, nuisance model, and threshold is trained without its held-out fold.",
+  "api": {
+    "api_calls": 467,
+    "cache_hits": 10,
+    "reported_input_tokens": 13499255,
+    "reported_output_tokens": 678499,
+    "estimated_api_cost_usd": 5.152032,
+    "configured_cost_cap_usd": 20.0,
+    "pricing_note": "Local estimate from reported usage; check the API dashboard for billing."
+  }
+}

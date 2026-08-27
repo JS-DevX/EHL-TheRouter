@@ -1,0 +1,9 @@
+{
+  "api_calls": 467,
+  "cache_hits": 10,
+  "reported_input_tokens": 13499255,
+  "reported_output_tokens": 678499,
+  "estimated_api_cost_usd": 5.152032,
+  "configured_cost_cap_usd": 20.0,
+  "pricing_note": "Local estimate from reported usage; check the API dashboard for billing."
+}

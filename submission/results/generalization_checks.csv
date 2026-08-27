@@ -1,0 +1,10 @@
+group,n,premium_share,mean_input_cost_usd,aipw_operational_proxy,proxy_difference_vs_always_premium
+all_heldout,837,0.744325,0.24501483,0.985137,0.000765
+provider_claude,612,0.656863,0.21313313,0.99403,0.000534
+provider_gpt,225,0.982222,0.33173304,0.960949,0.001393
+structurally_in_support,815,0.737423,0.23927319,0.984903,0.000785
+structural_guard_fallback,22,1.0,0.45771659,0.993818,0.0
+prompt_length_q1,210,0.77619,0.25967718,0.988334,0.001825
+prompt_length_q2,209,0.727273,0.21318152,0.982303,0.000117
+prompt_length_q3,209,0.650718,0.18120287,0.989051,0.000834
+prompt_length_q4,209,0.822967,0.32592759,0.980845,0.000279

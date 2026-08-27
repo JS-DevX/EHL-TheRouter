@@ -1,0 +1,3 @@
+policy,mean_input_cost_usd,quality
+all_gpt_luna_cost_only,0.01105438,not identified from exact-pair OPE
+all_claude_fable_cost_only,0.55271896,not identified from exact-pair OPE

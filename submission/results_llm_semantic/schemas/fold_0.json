@@ -1,0 +1,71 @@
+{
+  "dimensions": [
+    {
+      "name": "task_inference_complexity",
+      "description": "Amount of analysis, synthesis, comparison, or judgment explicitly needed to determine an appropriate response or plan.",
+      "zero_anchor": "A direct answer, simple transformation, or clearly specified template fill is requested.",
+      "four_anchor": "The request requires weighing multiple alternatives, reconciling competing considerations, and deriving a justified course of action."
+    },
+    {
+      "name": "request_ambiguity",
+      "description": "Degree to which the requested deliverable, scope, interpretation, or completion condition is unclear or internally conflicting.",
+      "zero_anchor": "The requested output, audience, scope, and completion condition are explicit.",
+      "four_anchor": "Core terms, requested action, intended recipient, source of truth, or success condition are missing, ambiguous, or conflicting."
+    },
+    {
+      "name": "contextual_history_dependence",
+      "description": "How much the request explicitly depends on prior events, decisions, conversation history, or state over time rather than the immediate request alone.",
+      "zero_anchor": "The request is self-contained and supplies all material context needed to respond.",
+      "four_anchor": "The request requires reconstructing or honoring a long-running history, prior decisions, prior communications, or status changes."
+    },
+    {
+      "name": "information_volume_and_heterogeneity",
+      "description": "Scale and diversity of material explicitly presented or referenced that must be reviewed, filtered, or integrated.",
+      "zero_anchor": "A short prompt or one small, uniform record is sufficient.",
+      "four_anchor": "Many documents, messages, records, attachments, or data sources with differing formats and relevance must be selectively integrated."
+    },
+    {
+      "name": "live_state_dependence",
+      "description": "Extent to which a sound response or requested action explicitly requires checking current external information, records, availability, or system state.",
+      "zero_anchor": "The requested response can be completed from the supplied opening alone.",
+      "four_anchor": "The task explicitly requires live inspection or reconciliation of several external systems, records, or current conditions."
+    },
+    {
+      "name": "workflow_constraint_density",
+      "description": "Number and importance of stated rules, exceptions, approval gates, sequencing requirements, access boundaries, or prohibited actions.",
+      "zero_anchor": "The request has few constraints beyond producing the requested result.",
+      "four_anchor": "Many interacting rules govern what may be done, in what order, for whom, with approvals, exceptions, or handling restrictions."
+    },
+    {
+      "name": "cross_system_coordination",
+      "description": "Breadth of distinct systems, artifacts, communication channels, or parties that the requested work must explicitly coordinate.",
+      "zero_anchor": "The work concerns one artifact or channel and requires no coordination beyond it.",
+      "four_anchor": "The request spans multiple systems and channels, with ordered handoffs, synchronization, or coordination among several stakeholders."
+    },
+    {
+      "name": "persistent_action_scope",
+      "description": "Extent of explicitly requested actions that create, alter, delete, send, publish, or otherwise commit persistent external state.",
+      "zero_anchor": "The task is informational, analytical, or produces a nonbinding draft only.",
+      "four_anchor": "The task calls for multiple interdependent persistent changes, external deliveries, or irreversible commitments across records or systems."
+    },
+    {
+      "name": "precision_and_traceability_requirement",
+      "description": "How exact identifiers, amounts, dates, wording, mappings, citations, or verification evidence must be for the request.",
+      "zero_anchor": "Broad guidance or approximate language is acceptable, with no material dependence on exact details.",
+      "four_anchor": "Small errors in identities, dates, amounts, recipients, field mappings, quoted text, or evidence trails would materially invalidate the work."
+    },
+    {
+      "name": "stakeholder_and_communication_complexity",
+      "description": "Complexity created by multiple affected people or audiences with distinct roles, ownership, permissions, or communication needs.",
+      "zero_anchor": "One audience is involved and no human decision, handoff, or follow-up is indicated.",
+      "four_anchor": "Several stakeholders have distinct responsibilities or approvals, and the work requires resolving ownership, routing, handoffs, or audience-specific communication."
+    },
+    {
+      "name": "consequence_and_reversibility",
+      "description": "Potential impact if the requested work is incorrect, premature, misrouted, disclosed improperly, or difficult to undo.",
+      "zero_anchor": "Errors are low-stakes and readily corrected, such as in a private working draft.",
+      "four_anchor": "Errors could cause substantial financial, legal, privacy, safety, customer, operational, or reputational harm, especially through external or hard-to-reverse actions."
+    }
+  ],
+  "design_summary": "Score each dimension independently from the opening request and context available before any response or action. Higher scores consistently indicate greater complexity, dependence, commitment, or consequence. Score only requirements that are explicit or directly evidenced in the opening; do not infer hidden system conditions, likely outcomes, model capability, or eventual task success."
+}

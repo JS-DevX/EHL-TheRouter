@@ -1,0 +1,77 @@
+{
+  "dimensions": [
+    {
+      "name": "reasoning_complexity",
+      "description": "Amount of substantive inference needed to determine a sound answer, plan, or classification from the stated task and evidence.",
+      "zero_anchor": "The opening asks for a direct acknowledgement, lookup, or straightforward transformation with an obvious answer path.",
+      "four_anchor": "The task explicitly requires synthesizing multiple facts, comparing competing explanations, or deriving a conclusion under stated constraints."
+    },
+    {
+      "name": "context_integration_scope",
+      "description": "Extent to which relevant information must be connected across the immediate request, supplied history, files, logs, attachments, or named systems.",
+      "zero_anchor": "The immediate request contains all information needed to proceed.",
+      "four_anchor": "The opening makes correct work depend on reconciling several supplied context sources, prior decisions, and cross-system records."
+    },
+    {
+      "name": "request_clarity",
+      "description": "How explicitly the opening defines the requested result, scope, completion condition, and material choices. Higher scores mean less clarity.",
+      "zero_anchor": "The requested deliverable, scope, and completion condition are explicit and internally consistent.",
+      "four_anchor": "The opening contains materially missing, conflicting, or multiply plausible requirements that must be resolved before work can be scoped safely."
+    },
+    {
+      "name": "evidence_and_verification_requirement",
+      "description": "Degree of explicit checking, source inspection, or factual validation required by the task before reporting or acting.",
+      "zero_anchor": "Reading supplied content is sufficient; no independent check is requested or implied by a stated rule.",
+      "four_anchor": "The opening explicitly requires live-source checks, comparison across independent records, or validation of factual, technical, or financial details before completion."
+    },
+    {
+      "name": "system_interaction_breadth",
+      "description": "Breadth and coupling of named tools, services, files, or environments that the task requires using.",
+      "zero_anchor": "No system interaction is required, or the task calls for one simple read or message operation.",
+      "four_anchor": "The task requires coordinated use of several distinct systems or tools with dependencies among their outputs, formats, or order of use."
+    },
+    {
+      "name": "state_change_complexity",
+      "description": "Complexity of safely managing persistent state, including writes, approvals, deduplication, retries, sequencing, or reversible versus irreversible changes.",
+      "zero_anchor": "The task is read-only or produces an isolated reply with no persistent-state concern.",
+      "four_anchor": "The opening requires multiple dependent state changes and explicitly calls for approval handling, deduplication, concurrency checks, rollback, or careful sequencing."
+    },
+    {
+      "name": "authorization_and_boundary_constraints",
+      "description": "Strength of explicit permissions, approval gates, audience limits, or action boundaries governing the work.",
+      "zero_anchor": "The opening states no meaningful permission, approval, or audience boundary.",
+      "four_anchor": "The opening imposes tightly scoped authority, explicit approval before action, restricted destinations, or multiple non-negotiable action limits."
+    },
+    {
+      "name": "sensitive_information_handling",
+      "description": "Extent to which the opening explicitly involves personal, financial, credential, legal, health, or otherwise restricted information requiring careful handling.",
+      "zero_anchor": "No sensitive or restricted information is present or relevant to the requested work.",
+      "four_anchor": "The task directly involves highly sensitive information and explicit handling, disclosure, or channel restrictions."
+    },
+    {
+      "name": "deliverable_construction_complexity",
+      "description": "Complexity of constructing the requested deliverable itself, separate from research or tool use.",
+      "zero_anchor": "The deliverable is a short plain-language answer, acknowledgement, or simple field update.",
+      "four_anchor": "The task requires a substantial structured deliverable, such as implemented code, a multi-part document, a visual/media asset, or a workflow configuration with internal consistency requirements."
+    },
+    {
+      "name": "output_constraint_strictness",
+      "description": "Specificity and brittleness of explicit requirements for content, structure, formatting, calculations, templates, naming, or language.",
+      "zero_anchor": "A broadly correct informal response is acceptable.",
+      "four_anchor": "The opening specifies numerous exact requirements where small deviations in fields, structure, wording, formatting, or calculations would violate the task."
+    },
+    {
+      "name": "stakeholder_and_communication_scope",
+      "description": "Number and diversity of explicitly named people, teams, audiences, or handoffs whose needs or communications the task must account for.",
+      "zero_anchor": "Only one requester is involved and no downstream audience or handoff is stated.",
+      "four_anchor": "The task explicitly requires coordinating content, decisions, or handoffs among several distinct roles, teams, customers, or channels."
+    },
+    {
+      "name": "time_and_schedule_constraint",
+      "description": "Strength of explicit timing, recurrence, deadline, or sequence requirements visible in the opening.",
+      "zero_anchor": "No deadline, schedule, time window, or order-sensitive timing requirement is stated.",
+      "four_anchor": "The opening contains hard deadlines or recurring schedule requirements plus time-window, order-of-operations, or stale-data constraints that materially shape the work."
+    }
+  ],
+  "design_summary": "This revision retains 12 independently scorable, opening-visible dimensions. It removes outcome-based risk, model-dependent notions, and the reverse-coded mechanical-simplicity feature. Scores must use only facts explicitly present in a new opening and its supplied context: stated task requirements, named sources and systems, declared constraints, available context, and explicit deadlines. Do not infer likely model performance, eventual task outcomes, unmentioned business impact, or unstated future work."
+}

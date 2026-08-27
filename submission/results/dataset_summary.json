@@ -1,0 +1,23 @@
+{
+  "trajectories": 1000,
+  "unique_opening_requests": 1000,
+  "reconstructed_calls": 10845,
+  "models": {
+    "claude-sonnet-5": 281,
+    "gpt-5.6-sol": 112,
+    "gpt-5.6-terra": 113,
+    "claude-opus-4-8": 69,
+    "claude-opus-5": 331,
+    "claude-fable-5": 71,
+    "gpt-5.6-luna": 20,
+    "claude-sonnet-4-6": 1,
+    "claude-opus-4-6": 2
+  },
+  "quality_ope_exact_pair_cohort": 837,
+  "outer_folds": 5,
+  "rows_scored_out_of_fold": 837,
+  "rows_with_tool_outputs_in_ope_cohort": 833,
+  "row_interpretation": "one complete trajectory snapshot per row; no cross-row grouping",
+  "token_estimator": "serialized characters / 4; tools included",
+  "output_cost_included": false
+}

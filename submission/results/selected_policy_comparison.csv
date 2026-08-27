@@ -1,0 +1,7 @@
+policy,premium_share_target,premium_share_actual,threshold,mean_input_cost_usd,cost_ci_low,cost_ci_high,aipw_operational_proxy,quality_ci_low,quality_ci_high,snips_operational_proxy,logged_action_match_rate,effective_sample_size,max_importance_weight,guard_rate,n_test,pareto_efficient_point_estimate,note
+always_efficient,0.0,0.0,,0.11054379,0.09987172,0.1223692,0.969523,0.956995,0.979134,0.968564,0.4707,325.21,20.0,0.0,837,,
+always_premium,1.0,1.0,,0.27635948,0.24967929,0.30592299,0.984372,0.979752,0.989088,0.983534,0.5293,426.49,5.655,0.0,837,,
+complexity_heuristic,0.75,0.7503,,0.23940083,0.21452118,0.26728478,0.97634,0.964647,0.984627,0.977185,0.5209,355.98,20.0,0.0,837,False,
+guarded_value_router,0.75,0.7443,,0.24501483,0.21912343,0.27323123,0.985137,0.980495,0.989731,0.984455,0.5317,426.93,5.655,0.0263,837,False,
+random_at_matched_cost,0.811,0.811,,0.24501483,0.2213607,0.27122526,0.981565,0.977089,0.985982,0.980628,1.0,610.29,4.586,0.0,837,,
+observed_behavior_descriptive,,0.5293,,0.19593846,0.17461361,0.21886333,0.978952,0.9749,0.982862,,,,,,837,,descriptive factual point; not an intervention

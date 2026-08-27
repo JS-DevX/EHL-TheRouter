@@ -1,0 +1,13 @@
+{
+  "supported_trajectories": 837,
+  "outer_folds": 5,
+  "fold_specific_schema_discovery_calls": 10,
+  "extraction_prompt_instances": 4185,
+  "estimated_extraction_input_tokens": 9599375,
+  "estimated_extraction_output_tokens": 920700,
+  "estimated_discovery_input_tokens": 1217280,
+  "estimated_discovery_output_tokens": 35000,
+  "estimated_total_api_cost_usd": 5.88,
+  "configured_api_cap_usd": 20.0,
+  "warning": "Planning estimate only; actual cost uses API-reported tokens."
+}

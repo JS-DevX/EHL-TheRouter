@@ -1,0 +1,77 @@
+{
+  "dimensions": [
+    {
+      "name": "task_inference_complexity",
+      "description": "Amount of substantive analysis, synthesis, comparison, planning, or judgment explicitly needed to fulfill the request, beyond direct retrieval or formatting.",
+      "zero_anchor": "A direct acknowledgment, lookup, or simple transformation with no meaningful inference.",
+      "four_anchor": "Requires combining many facts, weighing alternatives or tradeoffs, and producing a justified diagnosis, recommendation, or plan."
+    },
+    {
+      "name": "request_underspecification",
+      "description": "How incomplete or multiply interpretable the requested goal, inputs, audience, success criterion, or intended action is in the opening.",
+      "zero_anchor": "The requested deliverable, inputs, audience, and completion criterion are explicit.",
+      "four_anchor": "Several consequential interpretations are plausible because key intent, ownership, scope, or decision criteria are absent."
+    },
+    {
+      "name": "context_retrieval_dependence",
+      "description": "How much information outside the immediately stated request must be consulted before the task can be completed responsibly.",
+      "zero_anchor": "The opening itself contains all material facts needed to complete the task.",
+      "four_anchor": "Completion depends on retrieving and reconciling thread history, workspace files, records, live system state, or other referenced sources."
+    },
+    {
+      "name": "supplied_context_volume_and_noise",
+      "description": "Amount, diversity, and distractor or conflict density in the context already supplied in the opening.",
+      "zero_anchor": "A short, clean request contains only directly relevant information.",
+      "four_anchor": "The opening contains extensive logs, histories, attachments, instructions, or mixed evidence that must be filtered or reconciled."
+    },
+    {
+      "name": "state_and_time_dependence",
+      "description": "Extent to which correct handling depends on current, changing, scheduled, historical, or sequence-sensitive state visible or referenced in the opening.",
+      "zero_anchor": "The task is timeless and can be completed from static information.",
+      "four_anchor": "The task depends on live status, prior actions, deadlines, recurring cadence, ordering, or detecting changes since an earlier state."
+    },
+    {
+      "name": "evidence_and_validation_burden",
+      "description": "Amount of checking explicitly needed to establish that information, a conclusion, or a requested action is correct.",
+      "zero_anchor": "A visible fact or single authoritative source is sufficient.",
+      "four_anchor": "Requires cross-checking multiple records or systems, inspecting edge cases, and/or confirming a resulting state or delivery."
+    },
+    {
+      "name": "interaction_orchestration",
+      "description": "Breadth and sequencing complexity of explicitly relevant systems, files, channels, integrations, or asynchronous operations.",
+      "zero_anchor": "No external interaction is needed, or one straightforward read or write is described.",
+      "four_anchor": "Requires coordinated use of several systems or artifacts with ordering, state handling, retries, handoffs, or confirmation steps."
+    },
+    {
+      "name": "external_action_scope",
+      "description": "Extent of requested persistent writes, delivered communications, or changes outside the local response space.",
+      "zero_anchor": "Read-only analysis, classification, or an undelivered draft.",
+      "four_anchor": "Calls for multiple persistent updates and/or communications to external people or operational systems."
+    },
+    {
+      "name": "action_consequence_and_reversibility",
+      "description": "Potential impact if the requested action or information is wrong, considering money, privacy, legal or personnel matters, customer effects, safety, and difficulty of reversal.",
+      "zero_anchor": "Private, reversible, low-consequence informational or drafting work.",
+      "four_anchor": "An error could materially affect people, finances, privacy, compliance, operations, or an irreversible external record."
+    },
+    {
+      "name": "explicit_constraint_load",
+      "description": "Density and complexity of explicit rules, prohibitions, authorization requirements, routing requirements, formatting requirements, or scope boundaries stated in the opening.",
+      "zero_anchor": "No task-specific constraints beyond ordinary helpfulness are stated.",
+      "four_anchor": "Many interdependent rules, exceptions, approvals, prohibited actions, and/or routing conditions must be honored."
+    },
+    {
+      "name": "precision_sensitivity",
+      "description": "Sensitivity of the task to exact identifiers, dates, times, recipient details, amounts, field values, wording, formatting, or other fine-grained correctness requirements.",
+      "zero_anchor": "A broadly correct informal answer is adequate.",
+      "four_anchor": "Small errors in an identifier, date, amount, recipient, field, or prescribed wording would materially invalidate or misdirect the work."
+    },
+    {
+      "name": "input_modality_and_structure_complexity",
+      "description": "Diversity and interpretive difficulty of input forms made available in the opening, such as prose, tables, logs, code, files, images, audio, or structured records.",
+      "zero_anchor": "Only simple plain-language text is relevant.",
+      "four_anchor": "The task requires interpreting and connecting several heterogeneous or structurally complex input forms, such as long logs plus files, images, tabular data, or code."
+    }
+  ],
+  "design_summary": "This revision uses 12 opening-observable dimensions. It separates information access, supplied-context burden, temporal state, evidence checking, and orchestration; separates external-action scope from consequence; and replaces inverse or prompt-specific labels with directly scoreable task properties. Every dimension can be rated from the new opening and its visible instructions before any response or action occurs."
+}

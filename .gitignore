@@ -1,6 +1,21 @@
 export/
-results/
-submission/
 *.zip
 __pycache__/
 *.tar.gz
+.env
+.env.*
+*.pem
+*.key
+
+# Local build/runtime artifacts
+_deck_build/
+
+# Challenge data and per-trajectory/API-derived caches are not redistributable.
+results/routes.jsonl
+submission/results/routes.jsonl
+submission/results_llm_semantic/api_cache/
+
+# Local kickoff/context files may contain gated download links or chat exports.
+Discord_Context_General.txt
+Full_Prompt.txt
+Init.txt

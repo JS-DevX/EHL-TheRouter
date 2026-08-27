@@ -1,0 +1,77 @@
+{
+  "dimensions": [
+    {
+      "name": "task_definition_clarity",
+      "description": "How explicitly the opening specifies the requested outcome, target, scope, and completion condition.",
+      "zero_anchor": "The requested action and expected result are explicit, bounded, and directly identifiable.",
+      "four_anchor": "The intended task, target, ownership, scope, or definition of success is substantially unclear and requires clarification or interpretation."
+    },
+    {
+      "name": "reasoning_and_judgment_demand",
+      "description": "Amount of non-mechanical inference, prioritization, tradeoff assessment, or decision-making required by the request.",
+      "zero_anchor": "A direct retrieval, acknowledgement, transcription, or fixed transformation is sufficient.",
+      "four_anchor": "Requires several interdependent judgments, competing considerations, and a defensible recommendation, plan, or interpretation."
+    },
+    {
+      "name": "information_scope",
+      "description": "Breadth of information that must be considered from the visible opening and referenced context sources.",
+      "zero_anchor": "The needed information is contained in one short request or one clearly identified item.",
+      "four_anchor": "Requires reconciling numerous distributed sources, historical records, references, files, or prior decisions."
+    },
+    {
+      "name": "live_state_dependency",
+      "description": "Extent to which a correct result depends on current or time-sensitive external state rather than static supplied information.",
+      "zero_anchor": "The task can be completed from static visible content with no current-state check.",
+      "four_anchor": "Correct handling depends heavily on current records, availability, system state, recent activity, deadlines, or changing conditions."
+    },
+    {
+      "name": "evidence_and_verification_requirement",
+      "description": "Degree to which the opening requires checking, corroborating, tracing provenance, or validating facts before completion.",
+      "zero_anchor": "No checking beyond reading the supplied material is called for.",
+      "four_anchor": "Requires explicit cross-source validation, provenance tracking, contradiction resolution, or confirmation that actions/results are correct."
+    },
+    {
+      "name": "procedural_constraint_density",
+      "description": "Number and interaction of stated rules, restrictions, approvals, sequencing requirements, and exceptions governing the task.",
+      "zero_anchor": "There are few or no material process constraints beyond the requested outcome.",
+      "four_anchor": "Many interacting rules, prohibitions, approval gates, sequencing requirements, or exception conditions must be followed."
+    },
+    {
+      "name": "system_and_artifact_coordination",
+      "description": "Extent to which completion requires coordinated use of distinct systems, records, files, or artifacts whose outputs affect subsequent work.",
+      "zero_anchor": "No external artifact or system is needed, or only one isolated item is involved.",
+      "four_anchor": "Requires an ordered workflow across multiple systems or artifacts, with dependencies between their inputs and outputs."
+    },
+    {
+      "name": "external_change_consequence",
+      "description": "Potential impact if the requested work causes an incorrect external communication, persistent edit, transaction, scheduling change, or other operational change.",
+      "zero_anchor": "The task is read-only analysis, an internal draft, or an otherwise reversible ephemeral response.",
+      "four_anchor": "An error could materially affect customers, finances, production, permissions, legal obligations, schedules, or difficult-to-reverse records."
+    },
+    {
+      "name": "audience_and_relationship_stakes",
+      "description": "Importance of audience fit, wording, trust, or relationship management in the requested output.",
+      "zero_anchor": "The output is purely internal, low-stakes, and insensitive to tone or framing.",
+      "four_anchor": "The output is customer-, executive-, legal-, public-, or partner-facing, where wording or claims can materially affect trust or outcomes."
+    },
+    {
+      "name": "sensitive_information_exposure",
+      "description": "Degree to which the opening involves personal, confidential, financial, credential, security, health, legal, or similarly sensitive information.",
+      "zero_anchor": "No sensitive information or sensitive operational area is visible in the opening.",
+      "four_anchor": "The task directly involves highly sensitive personal, financial, credential, security, regulated, or legally consequential information."
+    },
+    {
+      "name": "precision_and_format_rigidity",
+      "description": "How exact values, identifiers, dates, wording, formatting, or procedural details must be for the result to be usable.",
+      "zero_anchor": "A broadly correct high-level response is sufficient.",
+      "four_anchor": "Small mistakes in values, identifiers, dates, wording, timing, or format would invalidate the result or cause material harm."
+    },
+    {
+      "name": "deliverable_structure_complexity",
+      "description": "Complexity of the requested output artifact itself, separate from research and system work.",
+      "zero_anchor": "The requested output is a simple acknowledgement, classification, answer, or short message.",
+      "four_anchor": "The requested output is a substantial structured artifact with multiple required sections, fields, analyses, or linked components."
+    }
+  ],
+  "design_summary": "Score each dimension independently from the opening and visible context available before any response. The schema separates task definition, cognitive demand, information and live-state needs, verification, constraints, coordination, consequences, communication stakes, sensitivity, precision, and output structure. It excludes model behavior, tool availability, execution outcomes, and prompt-specific workflow labels."
+}

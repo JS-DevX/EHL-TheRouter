@@ -1,0 +1,77 @@
+{
+  "dimensions": [
+    {
+      "name": "request_clarity",
+      "description": "How clearly the requested objective, target, and completion condition are specified in the opening.",
+      "zero_anchor": "The requested result, target, and expected form are explicit, with only one reasonable interpretation.",
+      "four_anchor": "The request has materially different plausible interpretations or lacks a usable definition of completion."
+    },
+    {
+      "name": "context_and_state_dependency",
+      "description": "How much information outside the immediate request must be consulted or reconciled, including prior conversation, files, records, live state, or scheduled history.",
+      "zero_anchor": "The opening is self-contained; no prior or external state is needed.",
+      "four_anchor": "Correct work depends on reconciling extensive prior history and current state across multiple records or systems."
+    },
+    {
+      "name": "reasoning_and_decision_complexity",
+      "description": "Amount of non-routine inference, comparison, prioritization, or planning required to determine a sound response or course of action.",
+      "zero_anchor": "A direct acknowledgement, lookup, extraction, or obvious transformation is sufficient.",
+      "four_anchor": "Requires resolving interacting tradeoffs, deriving a plan, and justifying decisions across several dependent steps."
+    },
+    {
+      "name": "evidence_and_validation_burden",
+      "description": "Amount of fact-finding, source checking, calculation checking, or output validation explicitly needed before completion.",
+      "zero_anchor": "No independent validation is needed beyond a simple presence or format check.",
+      "four_anchor": "Requires corroborating material claims or results against several authoritative sources, live systems, or detailed checks."
+    },
+    {
+      "name": "system_coordination",
+      "description": "Breadth and sequencing difficulty of the systems, tools, files, or services the task requires.",
+      "zero_anchor": "Requires no tools or one straightforward operation in one system.",
+      "four_anchor": "Requires ordered work across many systems with handoffs, data reconciliation, and coordinated state handling."
+    },
+    {
+      "name": "state_change_commitment",
+      "description": "Extent to which the requested work requires creating, changing, sending, publishing, deleting, or otherwise committing external state.",
+      "zero_anchor": "Read-only analysis, explanation, or an uncommitted draft only.",
+      "four_anchor": "Requires consequential writes or communications across external systems, potentially affecting records, customers, or production."
+    },
+    {
+      "name": "consequence_of_error",
+      "description": "Potential practical harm if the task is performed incorrectly, prematurely, or for the wrong target.",
+      "zero_anchor": "Mistakes are low-stakes, readily reversible, and have little effect beyond the response.",
+      "four_anchor": "Mistakes could create substantial financial, legal, privacy, customer, safety, or production consequences."
+    },
+    {
+      "name": "sensitive_information_handling",
+      "description": "Degree to which the task requires handling protected, personal, confidential, financial, authentication, or otherwise sensitive information.",
+      "zero_anchor": "The task involves no sensitive information or access.",
+      "four_anchor": "The task centrally involves highly sensitive data, credentials, financial details, private communications, or restricted records."
+    },
+    {
+      "name": "constraint_density",
+      "description": "Number and strictness of explicit rules, permissions, approvals, routing requirements, exclusions, and conditional instructions that govern the work.",
+      "zero_anchor": "Only ordinary helpfulness and broad output expectations apply.",
+      "four_anchor": "Numerous conditional rules, role boundaries, approval gates, exceptions, and routing constraints must all be followed."
+    },
+    {
+      "name": "deliverable_complexity",
+      "description": "Complexity and internal-consistency demands of the requested output or artifact, independent of the research needed to produce it.",
+      "zero_anchor": "A short answer, single classification, or small field is sufficient.",
+      "four_anchor": "Requires a substantial multi-part artifact, implementation, structured report, or plan with interdependent components."
+    },
+    {
+      "name": "precision_requirements",
+      "description": "How strongly correctness depends on exact wording, identifiers, values, dates, formatting, timing, or implementation details.",
+      "zero_anchor": "A broadly correct, approximate response is acceptable.",
+      "four_anchor": "Small deviations in wording, fields, calculations, recipients, dates, formatting, or implementation would invalidate the result."
+    },
+    {
+      "name": "exception_and_recovery_handling",
+      "description": "How much the opening requires anticipating, detecting, and handling failures, edge cases, retries, duplicates, or incomplete results.",
+      "zero_anchor": "The task has a single normal path with no stated exception handling.",
+      "four_anchor": "The task specifies multiple failure paths, edge cases, deduplication or retry rules, and recovery or escalation conditions."
+    }
+  ],
+  "design_summary": "This schema scores only task properties observable in a new opening before any response: clarity, required context and reasoning, evidence and system demands, side effects and stakes, sensitivity, constraints, deliverable form, precision, and exception handling. Dimensions distinguish the task\u2019s required work from model performance, assignment, or eventual outcome."
+}
